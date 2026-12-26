@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1 ರಿಂದ 3ನೇ ತರಗತಿ ಮೂಲ ಕಲಿಕಾ ಕೇಂದ್ರ</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --accent: #f59e0b;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'Noto Sans Kannada', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 110px;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff;
+      text-align: center;
+      padding: 18px 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+    header h1 { font-size: 1.45rem; margin-bottom: 4px; }
+    header p { font-size: 0.92rem; opacity: 0.95; }
+
+    .container { max-width: 900px; margin: 16px auto; padding: 0 12px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: none;
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(37,99,235,0.35);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tile {
+      background: #eff6ff;
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 6px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1e40af;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .tile:active { transform: scale(0.93); background: #dbeafe; }
+
+    .quiz-box { text-align: center; padding: 10px 0; }
+    .visual-dots {
+      font-size: 2rem;
+      letter-spacing: 6px;
+      margin: 12px 0;
+      min-height: 44px;
+    }
+    .question-text {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+    .options {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .opt-btn {
+      min-width: 72px;
+      padding: 12px 18px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: #eff6ff; }
+    .feedback {
+      margin-top: 14px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      min-height: 28px;
+    }
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Blinking color-changing footer */
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      color: #fff;
+      text-align: center;
+      padding: 10px 8px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.2);
+      z-index: 100;
+    }
+    @keyframes colorBlink {
+      0%   { color: #ff4d4d; opacity: 1; }
+      20%  { color: #ffd11a; opacity: 0.65; }
+      40%  { color: #4dff88; opacity: 1; }
+      60%  { color: #4da6ff; opacity: 0.65; }
+      80%  { color: #ff66d9; opacity: 1; }
+      100% { color: #ff4d4d; opacity: 1; }
+    }
+    .credit-blink {
+      font-weight: 800;
+      font-size: 0.92rem;
+      animation: colorBlink 2.8s infinite linear;
+    }
+    .guide-text {
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    @media print {
+      .tabs, .action-btn, footer { display: none !important; }
+      body { padding-bottom: 0; background: #fff; }
+      .section { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>1 ರಿಂದ 3ನೇ ತರಗತಿ ಮೂಲ ಕಲಿಕಾ ಕೇಂದ್ರ</h1>
+  <p>ಅಕ್ಷರ • ಶಬ್ದ • ಎಣಿಕೆ ಮತ್ತು ಸರಳ ಸಂಕಲನ</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('kn', this)">ಕನ್ನಡ ಅಕ್ಷರಗಳು</button>
+    <button class="tab-btn" onclick="showTab('en', this)">English Alphabet</button>
+    <button class="tab-btn" onclick="showTab('math', this)">ಎಣಿಕೆ & ಸಂಕಲನ</button>
+  </div>
+
+  <!-- Kannada Letters -->
+  <section id="kn" class="section active">
+    <div class="card">
+      <h3>ಸ್ವರಗಳು (ಅಕ್ಷರದ ಮೇಲೆ ತಟ್ಟಿ ಧ್ವನಿ ಕೇಳಿ)</h3>
+      <div class="grid" id="knVowels"></div>
+    </div>
+    <div class="card">
+      <h3>ವ್ಯಂಜನಗಳು (ಕ - ಳ)</h3>
+      <div class="grid" id="knConsonants"></div>
+    </div>
+  </section>
+
+  <!-- English Alphabet -->
+  <section id="en" class="section">
+    <div class="card">
+      <h3>A to Z (Tap to Listen)</h3>
+      <div class="grid" id="enLetters"></div>
+    </div>
+  </section>
+
+  <!-- Counting & Addition Quiz -->
+  <section id="math" class="section">
+    <div class="card">
+      <div class="score-bar">
+        <span>ಒಟ್ಟು ಅಂಕ (Score): <span id="score">0</span></span>
+        <button class="action-btn" onclick="resetScore()">ರೀಸೆಟ್</button>
+      </div>
+      <div class="quiz-box">
+        <div class="visual-dots" id="visualDots"></div>
+        <div class="question-text" id="questionText"></div>
+        <div class="options" id="optionsBox"></div>
+        <div class="feedback" id="feedback"></div>
+        <button class="action-btn" style="margin-top:14px;" onclick="nextQuestion()">ಮುಂದಿನ ಪ್ರಶ್ನೆ ➔</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="credit-blink">Designed by :LAKSHMIKANTH R (Mob:9844444871)</div>
+  <div class="guide-text">ಸಲಹೆ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ :VENKATARAMANAIAH PRESIDENT KSTPA CHIKKANAYAKANAHALLI TALUK TUMKUR DIST</div>
+</footer>
+
+<script>
+  // Tab switching
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Speech helper
+  function speak(text, lang) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = lang;
+    msg.rate = 0.85;
+    window.speechSynthesis.speak(msg);
+  }
+
+  // Populate Kannada letters
+  const vowels = ['ಅ','ಆ','ಇ','ಈ','ಉ','ಊ','ಋ','ಎ','ಏ','ಐ','ಒ','ಓ','ಔ','ಅಂ','ಅಃ'];
+  const consonants = [
+    'ಕ','ಖ','ಗ','ಘ','ಙ',
+    'ಚ','ಛ','ಜ','ಝ','ಞ',
+    'ಟ','ಠ','ಡ','ಢ','ಣ',
+    'ತ','ಥ','ದ','ಧ','ನ',
+    'ಪ','ಫ','ಬ','ಭ','ಮ',
+    'ಯ','ರ','ಲ','ವ','ಶ','ಷ','ಸ','ಹ','ಳ'
+  ];
+
+  function renderGrid(list, containerId, lang) {
+    const el = document.getElementById(containerId);
+    list.forEach(ch => {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      tile.textContent = ch;
+      tile.onclick = () => speak(ch, lang);
+      el.appendChild(tile);
+    });
+  }
+
+  renderGrid(vowels, 'knVowels', 'kn-IN');
+  renderGrid(consonants, 'knConsonants', 'kn-IN');
+
+  // Populate English letters
+  const eng = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  renderGrid(eng, 'enLetters', 'en-IN');
+
+  // Math Quiz with LocalStorage
+  let score = parseInt(localStorage.getItem('basic_learn_score') || '0', 10);
+  document.getElementById('score').textContent = score;
+  let currentAnswer = 0;
+
+  function resetScore() {
+    score = 0;
+    localStorage.setItem('basic_learn_score', '0');
+    document.getElementById('score').textContent = score;
+    document.getElementById('feedback').textContent = '';
+  }
+
+  function nextQuestion() {
+    const a = Math.floor(Math.random() * 6) + 1;
+    const b = Math.floor(Math.random() * 5) + 1;
+    currentAnswer = a + b;
+
+    document.getElementById('visualDots').textContent = '🍎'.repeat(a) + '  +  ' + '🍊'.repeat(b);
+    document.getElementById('questionText').textContent = `${a} + ${b} = ?`;
+    document.getElementById('feedback').textContent = '';
+
+    const opts = new Set([currentAnswer]);
+    while (opts.size < 4) {
+      const wrong = currentAnswer + (Math.floor(Math.random() * 5) - 2);
+      if (wrong > 0 && wrong !== currentAnswer) opts.add(wrong);
+    }
+
+    const box = document.getElementById('optionsBox');
+    box.innerHTML = '';
+    Array.from(opts).sort((x, y) => x - y).forEach(val => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = val;
+      btn.onclick = () => checkAnswer(val);
+      box.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(val) {
+    const fb = document.getElementById('feedback');
+    if (val === currentAnswer) {
+      score++;
+      localStorage.setItem('basic_learn_score', String(score));
+      document.getElementById('score').textContent = score;
+      fb.style.color = '#16a34a';
+      fb.textContent = 'ಶಹಭಾಷ್! ಸರಿ ಉತ್ತರ 🎉';
+      speak('ಸರಿ ಉತ್ತರ', 'kn-IN');
+    } else {
+      fb.style.color = '#dc2626';
+      fb.textContent = 'ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ!';
+      speak('ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ', 'kn-IN');
+    }
+  }
+
+  nextQuestion();
+</script>
+
+</body>
+</html>
